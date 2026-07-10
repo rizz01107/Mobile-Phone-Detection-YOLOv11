@@ -1,65 +1,211 @@
-# 📱 Real-Time Mobile Phone Detector
+# 📱 Real-Time Mobile Phone Detection using YOLOv11
 
-Custom-trained YOLOv11 model that detects mobile phones in real-time using a laptop webcam or mobile phone camera feed.
+[![Python](https://img.shields.io/badge/Python-3.11-blue?logo=python)](https://www.python.org/)
+[![YOLOv11](https://img.shields.io/badge/YOLO-v11-success)](https://github.com/ultralytics/ultralytics)
+[![OpenCV](https://img.shields.io/badge/OpenCV-Computer%20Vision-red?logo=opencv)]
+[![Ultralytics](https://img.shields.io/badge/Ultralytics-Object%20Detection-blueviolet)]
+[![License](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
-## 🎯 Overview
+A real-time **Mobile Phone Detection System** built using a **custom-trained YOLOv11 model** and **OpenCV**. The application detects mobile phones from a live webcam or IP camera stream with high accuracy and displays real-time bounding boxes, confidence scores, and object tracking.
 
-This project uses a custom object detection model trained on Roboflow to identify mobile phones in a live video stream. Built as a foundation for expanding into a full desk-item detector (phone, glasses, charger, headphones).
+---
+
+## 🚀 Features
+
+- 📱 Real-time mobile phone detection
+- 🎥 Webcam & IP Webcam support
+- ⚡ YOLOv11 custom-trained model
+- 📦 Live bounding boxes with confidence score
+- 🎯 High-speed inference
+- 📊 FPS display
+- 🔄 Object tracking support
+- 🖥️ Easy to use and lightweight
+
+---
 
 ## 🛠️ Tech Stack
 
-- **YOLOv11 (Nano)** - object detection architecture
-- **Ultralytics** - model training & inference
-- **OpenCV** - video capture and display
-- **Roboflow** - dataset annotation, augmentation, and training pipeline
+- Python 3.11
+- YOLOv11 (Ultralytics)
+- OpenCV
+- Roboflow
+- NumPy
 
-## 📊 Model Performance
-
-- Trained on a custom dataset (549 images, 70/20/10 train/valid/test split)
-- Preprocessing: Auto-Orient, Resize (640x640)
+---
 
 ## 📂 Project Structure
 
-```
-├── phone_detector.py    # main detection script
-├── best.pt              # trained model weights (not included - see below)
+```text
+Mobile-Phone-Detection-YOLOv11/
+│
+├── assets/
+│   ├── demo.gif
+│   └── screenshot.png
+│
+├── train/
+│   └── weights/
+│       ├── best.pt
+│       └── last.pt
+│
+├── phone_detector.py
 ├── requirements.txt
+├── .gitignore
+├── LICENSE
 └── README.md
 ```
 
-## 🚀 Setup & Usage
+---
 
-1. Clone the repo
+## 📊 Model Performance
+
+| Metric | Score |
+|--------|------:|
+| Precision | **93%** |
+| Recall | **86%** |
+| mAP@50 | **89%** |
+| mAP@50-95 | **60%** |
+
+**Dataset Information**
+
+- Custom Roboflow Dataset
+- 549 Images
+- Single Class: **Mobile Phones**
+- Image Size: **640 × 640**
+- Data Augmentation Enabled
+
+---
+
+## 📸 Demo
+
+### Live Detection
+
+> Replace this image with your own screenshot.
+
+![Demo](assets/screenshot.png)
+
+---
+
+## ⚙️ Installation
+
+Clone the repository
+
 ```bash
-git clone https://github.com/rizz01107/phone-detector.git
-cd phone-detector
+git clone https://github.com/rizz01107/Mobile-Phone-Detection-YOLOv11.git
 ```
 
-2. Install dependencies
+Move into the project directory
+
 ```bash
-pip install -r requirements.txt --break-system-packages
+cd Mobile-Phone-Detection-YOLOv11
 ```
 
-3. Add your trained weights (`best.pt`) to the project folder
+Install dependencies
 
-4. Configure source in `phone_detector.py`:
-   - `SOURCE = 0` for laptop webcam
-   - `SOURCE = "http://<phone-ip>:8080/video"` for mobile camera (via IP Webcam app)
+```bash
+pip install -r requirements.txt
+```
 
-5. Run
+---
+
+## ▶️ Run the Project
+
 ```bash
 python phone_detector.py
 ```
 
+---
+
+## 🎥 Camera Source
+
+Laptop Webcam
+
+```python
+SOURCE = 0
+```
+
+Mobile Camera (IP Webcam)
+
+```python
+SOURCE = "http://192.168.1.5:8080/video"
+```
+
+---
+
+## ⚙️ Configuration
+
+```python
+MODEL_PATH = "train/weights/best.pt"
+
+SOURCE = 0
+
+CONFIDENCE = 0.25
+
+IMG_SIZE = 1280
+```
+
+---
+
+## 📈 Sample Output
+
+```text
+1 mobile-phone detected
+Confidence: 0.91
+FPS: 24
+```
+
+---
+
+## 📦 Requirements
+
+```text
+ultralytics
+opencv-python
+numpy
+```
+
+or
+
+```bash
+pip install ultralytics opencv-python numpy
+```
+
+---
+
 ## 🔮 Future Improvements
 
-- Expand to multi-class detection (glasses, charger, headphones)
-- Add Flask web dashboard for live monitoring
-- Deploy as a lightweight desktop/mobile app
+- Multi-class object detection
+- Person + Mobile Phone relationship detection
+- Detection history logging (CSV)
+- Screenshot capture on detection
+- Alarm notification
+- Flask/FastAPI Web Dashboard
+- Streamlit Interface
+- Video file detection support
+- ONNX & TensorRT deployment
 
-## 👤 Author
+---
 
-**Muhammad Rizwan (Rizz)**
-- GitHub: [rizz01107](https://github.com/rizz01107)
-- LinkedIn: [rizz01107](https://linkedin.com/in/rizz01107)
-- Portfolio: [rizz01107.github.io](https://rizz01107.github.io)
+## 📜 License
+
+This project is licensed under the **MIT License**.
+
+---
+
+## 👨‍💻 Author
+
+**Muhammad Rizwan**
+
+AI & Machine Learning Engineer
+
+- GitHub: https://github.com/rizz01107
+- LinkedIn: https://www.linkedin.com/in/rizz01107
+
+---
+
+## ⭐ Support
+
+If you found this project helpful, please consider giving it a ⭐ on GitHub.
+
+It helps support the project and motivates future improvements.
+
+---
