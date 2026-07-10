@@ -1,0 +1,25 @@
+# Model weights (usually too large / kept out of repo)
+*.pt
+*.onnx
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+venv/
+env/
+.venv/
+
+# YOLO/Ultralytics runs
+runs/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+
+# Environment variables
+.env
