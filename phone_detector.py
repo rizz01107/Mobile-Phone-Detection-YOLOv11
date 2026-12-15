@@ -20,6 +20,8 @@ from ultralytics import YOLO
 import cv2
 import time
 
+from detector_utils import calculate_fps, count_detections
+
 # ==========================================================
 # Configuration
 # ==========================================================
@@ -93,16 +95,13 @@ while True:
 
     current_time = time.time()
 
-    fps = 1 / (current_time - prev_time)
+    fps = calculate_fps(prev_time, current_time)
 
     prev_time = current_time
 
     # ---------------- Detection Count ---------------- #
 
-    phone_count = 0
-
-    if results[0].boxes is not None:
-        phone_count = len(results[0].boxes)
+    phone_count = count_detections(results)
 
     # ---------------- Display Info ---------------- #
 
